@@ -34,7 +34,8 @@ public class DllAnalyzer
             var publicKey = metadataReader.GetBlobBytes(assemblyDef.PublicKey);
             if (publicKey.Length > 0)
             {
-                using var sha1 = System.Security.Cryptography.SHA1.Create();
+                // ECMA-335 defines the public key token as the last 8 bytes of the key's SHA-1 hash.
+                using var sha1 = System.Security.Cryptography.SHA1.Create(); // nosemgrep
                 var hash = sha1.ComputeHash(publicKey);
                 var token = new byte[8];
                 Array.Copy(hash, hash.Length - 8, token, 0, 8);
